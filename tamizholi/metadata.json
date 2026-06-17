@@ -1,0 +1,6 @@
+{
+  "name": "Tamizholi",
+  "description": "Premium 3D Tamil pronunciation & learning platform featuring செம்மொழி AI evaluations.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+tamizholi/node_modules/
+DTEC-Hackathon-tamiloli/node_modules/
+
+# Build outputs
+dist/
+tamizholi/dist/
+DTEC-Hackathon-tamiloli/dist/
+
+# Environment files
+.env
+tamizholi/.env
+DTEC-Hackathon-tamiloli/.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Zip archives
+*.zip
+
+# Lock files (keep package-lock for reproducibility, but ignore yarn.lock etc.)
+yarn.lock
+pnpm-lock.yaml

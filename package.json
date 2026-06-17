@@ -1,0 +1,12 @@
+{
+  "name": "tamizholi-platform",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names \"MAIN,LEARN\" --prefix-colors \"bgCyan.bold,bgMagenta.bold\" \"npm run dev --prefix tamizholi\" \"npm run dev --prefix DTEC-Hackathon-tamiloli\"",
+    "install:all": "npm install --prefix tamizholi && npm install --prefix DTEC-Hackathon-tamiloli && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

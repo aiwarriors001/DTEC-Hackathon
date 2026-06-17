@@ -1,0 +1,1140 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Fredoka:wght@300..700&family=Anek+Tamil:wght@100..800&family=Nunito:wght@400..900&display=swap');
+@import "tailwindcss";
+@variant dark (.dark &);
+
+/* ============================================
+   CHILD-FRIENDLY CARTOON THEME
+   ============================================ */
+
+:root {
+  --c-sun:     #FFD93D;
+  --c-coral:   #FF6B6B;
+  --c-mint:    #6BCB77;
+  --c-sky:     #4D96FF;
+  --c-grape:   #C77DFF;
+  --c-peach:   #FFB347;
+  --c-pink:    #FF85A1;
+  --c-teal:    #00C9B1;
+  --border:    #1a1a2e;
+  --shadow:    #1a1a2e;
+}
+
+/* 🌈 Rainbow scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #fef9c3; border-radius: 99px; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f59e0b, #a855f7, #06b6d4);
+  border-radius: 99px;
+  border: 2px solid #fef9c3;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ef4444, #f59e0b, #22c55e); }
+
+/* Fun text selection */
+::selection { background: #fbbf24; color: #1a1a2e; }
+
+@layer base {
+  body {
+    font-family: 'Fredoka', 'Baloo 2', 'Anek Tamil', 'Nunito', system-ui, sans-serif;
+    @apply transition-colors duration-300;
+    letter-spacing: 0.01em;
+  }
+  h1, h2, h3 { letter-spacing: 0.01em; }
+}
+
+/* ============================================
+   AMBIENT / PAGE BACKGROUND
+   ============================================ */
+.ambient-bg {
+  background-color: #FFF0FA;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255,217,61,0.3) 0%, transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(77,150,255,0.25) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(107,203,119,0.22) 0%, transparent 40%),
+    radial-gradient(circle at 20% 90%, rgba(255,107,107,0.20) 0%, transparent 40%),
+    radial-gradient(circle at 55% 50%, rgba(199,125,255,0.15) 0%, transparent 50%);
+  animation: bg-chroma-shift 18s ease-in-out infinite alternate;
+}
+
+@keyframes bg-chroma-shift {
+  0%   { filter: hue-rotate(0deg) brightness(1); }
+  33%  { filter: hue-rotate(15deg) brightness(1.03); }
+  66%  { filter: hue-rotate(-10deg) brightness(0.98); }
+  100% { filter: hue-rotate(20deg) brightness(1.02); }
+}
+
+.dark .ambient-bg {
+  background-color: #0d0520;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(199,125,255,0.18) 0%, transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(77,150,255,0.18) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(107,203,119,0.14) 0%, transparent 45%),
+    radial-gradient(circle at 20% 90%, rgba(255,107,107,0.14) 0%, transparent 45%),
+    radial-gradient(circle at 55% 50%, rgba(255,217,61,0.10) 0%, transparent 50%);
+}
+
+/* Doodle dot grid overlay */
+.ambient-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+.dark .ambient-bg::before {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.045) 1px, transparent 1px);
+}
+
+
+/* ============================================
+   CARTOON CARD — Rainbow border rotating per card
+   ============================================ */
+.cartoon-card {
+  background: #ffffff;
+  border: 4px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 6px 6px 0px 0px var(--shadow);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: visible;
+}
+
+.dark .cartoon-card {
+  background: #1e1040;
+  border-color: rgba(255,255,255,0.85);
+  box-shadow: 6px 6px 0px 0px rgba(255,255,255,0.5);
+}
+
+.dark .cartoon-card h1,
+.dark .cartoon-card h2,
+.dark .cartoon-card h3,
+.dark .cartoon-card h4 {
+  color: #ffffff !important;
+}
+
+.dark .cartoon-card p {
+  color: #c4b5fd !important;
+}
+
+.cartoon-card:hover {
+  transform: translate(-3px, -3px) rotate(-0.5deg);
+  box-shadow: 9px 9px 0px 0px var(--shadow);
+}
+
+.dark .cartoon-card:hover {
+  box-shadow: 9px 9px 0px 0px rgba(255,255,255,0.5);
+}
+
+/* Card colour variants */
+.card-yellow  { border-color: #F59E0B; box-shadow: 6px 6px 0 0 #D97706; }
+.card-blue    { border-color: #3B82F6; box-shadow: 6px 6px 0 0 #1D4ED8; }
+.card-green   { border-color: #22C55E; box-shadow: 6px 6px 0 0 #15803D; }
+.card-red     { border-color: #EF4444; box-shadow: 6px 6px 0 0 #B91C1C; }
+.card-purple  { border-color: #A855F7; box-shadow: 6px 6px 0 0 #7E22CE; }
+.card-pink    { border-color: #EC4899; box-shadow: 6px 6px 0 0 #BE185D; }
+.card-teal    { border-color: #14B8A6; box-shadow: 6px 6px 0 0 #0F766E; }
+.card-orange  { border-color: #F97316; box-shadow: 6px 6px 0 0 #C2410C; }
+
+/* ============================================
+   CARTOON BUTTONS
+   ============================================ */
+.cartoon-btn {
+  border: 3px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0px 0px var(--border);
+  transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.dark .cartoon-btn {
+  border-color: rgba(255,255,255,0.8);
+  box-shadow: 4px 4px 0px 0px rgba(255,255,255,0.5);
+}
+
+.cartoon-btn:hover {
+  transform: translate(-2px, -2px) scale(1.03);
+  box-shadow: 6px 6px 0px 0px var(--border);
+}
+.dark .cartoon-btn:hover {
+  box-shadow: 6px 6px 0px 0px rgba(255,255,255,0.5);
+}
+.cartoon-btn:active {
+  transform: translate(3px, 3px) scale(0.96);
+  box-shadow: 1px 1px 0px 0px var(--border) !important;
+}
+
+/* ============================================
+   CARTOON DECORATIONS — Stars, Clouds, Balloons
+   ============================================ */
+
+/* Floating star badge */
+.cartoon-star::before {
+  content: '⭐';
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  font-size: 26px;
+  animation: spin-star 6s linear infinite;
+  filter: drop-shadow(2px 2px 0 #d97706);
+  z-index: 10;
+}
+
+/* Sparkle corner */
+.cartoon-sparkle::after {
+  content: '✨';
+  position: absolute;
+  top: -12px;
+  left: -10px;
+  font-size: 22px;
+  animation: bounce-slow 2.2s ease-in-out infinite;
+  z-index: 10;
+}
+
+/* Rainbow top stripe on cards */
+.rainbow-stripe::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  border-radius: 28px 28px 0 0;
+  background: linear-gradient(90deg,
+    #FF6B6B 0%, #FFD93D 20%, #6BCB77 40%,
+    #4D96FF 60%, #C77DFF 80%, #FF6B6B 100%);
+  background-size: 200% 100%;
+  animation: rainbow-slide 3s linear infinite;
+}
+
+@keyframes rainbow-slide {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Wiggle on hover */
+.hover-wobble:hover {
+  animation: cartoon-wobble 0.45s ease-in-out infinite;
+}
+
+@keyframes cartoon-wobble {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25%  { transform: rotate(-3deg) scale(1.04); }
+  75%  { transform: rotate(3deg) scale(1.04); }
+}
+
+/* ============================================
+   SECTION MASCOT DECORATORS
+   ============================================ */
+
+/* Floating balloon */
+.balloon-decor {
+  position: absolute;
+  font-size: 36px;
+  animation: balloon-float 5s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+@keyframes balloon-float {
+  0%, 100% { transform: translateY(0px) rotate(-5deg); }
+  50%  { transform: translateY(-16px) rotate(5deg); }
+}
+
+/* Star shimmer */
+@keyframes star-shimmer {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50%  { opacity: 0.7; transform: scale(1.2) rotate(15deg); }
+}
+.star-shimmer {
+  animation: star-shimmer 2s ease-in-out infinite;
+}
+
+/* ============================================
+   VOICE / WAVEFORM
+   ============================================ */
+.voice-wave {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 48px;
+}
+
+.voice-bar {
+  width: 7px;
+  height: 100%;
+  background: var(--c-grape);
+  border: 2.5px solid var(--border);
+  border-radius: 12px;
+  animation: bounce-wave 0.9s ease-in-out infinite alternate;
+}
+
+.dark .voice-bar {
+  border-color: #fff;
+  background: var(--c-sun);
+}
+
+.voice-bar:nth-child(1) { animation-delay: 0s;    background: #FF6B6B; }
+.voice-bar:nth-child(2) { animation-delay: 0.12s; background: #FFD93D; }
+.voice-bar:nth-child(3) { animation-delay: 0.24s; background: #6BCB77; }
+.voice-bar:nth-child(4) { animation-delay: 0.36s; background: #4D96FF; }
+.voice-bar:nth-child(5) { animation-delay: 0.20s; background: #C77DFF; }
+.voice-bar:nth-child(6) { animation-delay: 0.30s; background: #FF85A1; }
+
+@keyframes bounce-wave {
+  0%   { height: 15%; }
+  100% { height: 100%; }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+/* Slow bounce */
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50%  { transform: translateY(-10px); }
+}
+.animate-bounce-slow { animation: bounce-slow 2.8s ease-in-out infinite; }
+
+/* Pop-in entrance */
+@keyframes pop-in {
+  0%   { transform: scale(0.88) translateY(10px); opacity: 0; }
+  60%  { transform: scale(1.04) translateY(-3px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.animate-pop-in {
+  animation: pop-in 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Float */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%  { transform: translateY(-10px) rotate(2deg); }
+}
+.animate-float { animation: float 3.8s ease-in-out infinite; }
+
+/* Spin slow */
+.animate-spin-slow { animation: spin 12s linear infinite; }
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Star spin */
+@keyframes spin-star {
+  from { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.2); }
+  to   { transform: rotate(360deg) scale(1); }
+}
+
+/* Jelly / elastic bounce */
+@keyframes jelly {
+  0%, 100% { transform: scale(1, 1); }
+  25%  { transform: scale(0.95, 1.05); }
+  50%  { transform: scale(1.05, 0.95); }
+  75%  { transform: scale(0.97, 1.03); }
+}
+.animate-jelly { animation: jelly 0.6s ease-in-out; }
+
+/* Pulse glow — mic */
+@keyframes pulse-glowing {
+  0%   { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(199,125,255,0.7); }
+  70%  { transform: scale(1.04); box-shadow: 0 0 0 14px rgba(199,125,255,0); }
+  100% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(199,125,255,0); }
+}
+.pulse-glowing { animation: pulse-glowing 1.8s infinite; }
+
+/* Mic rings */
+.pulse-mic {
+  box-shadow: 0 0 0 0 rgba(199,125,255,0.8);
+  animation: pulse-mic-ring 1.2s infinite;
+}
+@keyframes pulse-mic-ring {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0  rgba(199,125,255,0.8); }
+  70%  { transform: scale(1.05); box-shadow: 0 0 0 18px rgba(199,125,255,0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0  rgba(199,125,255,0); }
+}
+
+/* Level connector flow */
+.level-connector {
+  stroke-width: 5px;
+  stroke-dasharray: 8 10;
+  vector-effect: non-scaling-stroke;
+  animation: flow-dash 5s linear infinite;
+  filter: drop-shadow(0px 0px 6px rgba(168,85,247,0.5));
+}
+@keyframes flow-dash { to { stroke-dashoffset: -120; } }
+
+/* Wiggle for section headers */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20%  { transform: rotate(-6deg); }
+  40%  { transform: rotate(6deg); }
+  60%  { transform: rotate(-4deg); }
+  80%  { transform: rotate(4deg); }
+}
+.animate-wiggle { animation: wiggle 1s ease-in-out; }
+.animate-wiggle-loop { animation: wiggle 2.5s ease-in-out infinite; }
+
+/* Slide-up entrance */
+@keyframes slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.animate-slide-up { animation: slide-up 0.4s ease-out forwards; }
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ============================================
+   ACTIVE/PRESSED STATES
+   ============================================ */
+.cartoon-btn:active, .cartoon-card:active {
+  transform: scale(0.93) translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 0 var(--border) !important;
+}
+.dark .cartoon-btn:active, .dark .cartoon-card:active {
+  box-shadow: 1px 1px 0 0 rgba(255,255,255,0.5) !important;
+}
+
+/* ============================================
+   CHILD-FRIENDLY NAV BOTTOM BAR
+   ============================================ */
+.kid-nav-btn {
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.kid-nav-btn.active {
+  color: #7C3AED;
+}
+.kid-nav-btn.active .kid-nav-icon {
+  background: linear-gradient(135deg, #EDE9FE, #DDD6FE);
+  transform: scale(1.2) translateY(-4px);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+}
+
+/* ============================================
+   SECTION HERO BANNERS
+   ============================================ */
+.section-hero {
+  position: relative;
+  overflow: hidden;
+}
+.section-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 32px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40'%3E%3Cpath d='M0,20 C200,40 400,0 600,20 C800,40 1000,0 1200,20 L1200,40 L0,40 Z' fill='white'/%3E%3C/svg%3E") no-repeat bottom center;
+  background-size: cover;
+}
+.dark .section-hero::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40'%3E%3Cpath d='M0,20 C200,40 400,0 600,20 C800,40 1000,0 1200,20 L1200,40 L0,40 Z' fill='%231e1040'/%3E%3C/svg%3E");
+}
+
+/* ============================================
+   🎪 NEW CARTOON ANIMATIONS
+   ============================================ */
+
+/* Rubber-band squeeze effect */
+@keyframes rubber-band {
+  0%   { transform: scaleX(1)    scaleY(1); }
+  30%  { transform: scaleX(1.25) scaleY(0.75); }
+  40%  { transform: scaleX(0.75) scaleY(1.25); }
+  50%  { transform: scaleX(1.15) scaleY(0.85); }
+  65%  { transform: scaleX(0.95) scaleY(1.05); }
+  75%  { transform: scaleX(1.05) scaleY(0.95); }
+  100% { transform: scaleX(1)    scaleY(1); }
+}
+.animate-rubber { animation: rubber-band 0.8s ease-in-out; }
+
+/* Tada celebration */
+@keyframes tada {
+  0%   { transform: scale(1) rotate(0deg); }
+  10%  { transform: scale(0.9) rotate(-3deg); }
+  20%  { transform: scale(0.9) rotate(-3deg); }
+  30%  { transform: scale(1.1) rotate(3deg); }
+  40%  { transform: scale(1.1) rotate(-3deg); }
+  50%  { transform: scale(1.1) rotate(3deg); }
+  60%  { transform: scale(1.1) rotate(-3deg); }
+  70%  { transform: scale(1.1) rotate(3deg); }
+  80%  { transform: scale(1.1) rotate(-3deg); }
+  90%  { transform: scale(1.1) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.animate-tada { animation: tada 1s ease-in-out; }
+
+/* Heartbeat pulse */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%  { transform: scale(1.3); }
+  28%  { transform: scale(1); }
+  42%  { transform: scale(1.3); }
+  70%  { transform: scale(1); }
+}
+.animate-heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+
+/* Swing like a pendulum */
+@keyframes swing {
+  0%, 100% { transform: rotate(0deg); transform-origin: top center; }
+  20%  { transform: rotate(15deg); }
+  40%  { transform: rotate(-10deg); }
+  60%  { transform: rotate(5deg); }
+  80%  { transform: rotate(-5deg); }
+}
+.animate-swing { animation: swing 2s ease-in-out infinite; }
+
+/* Flip in from left */
+@keyframes flip-in {
+  0%   { transform: perspective(600px) rotateY(-90deg); opacity: 0; }
+  40%  { transform: perspective(600px) rotateY(20deg); }
+  60%  { transform: perspective(600px) rotateY(-10deg); opacity: 1; }
+  80%  { transform: perspective(600px) rotateY(5deg); }
+  100% { transform: perspective(600px) rotateY(0deg); opacity: 1; }
+}
+.animate-flip-in { animation: flip-in 0.6s ease-out forwards; }
+
+/* Shake for errors */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%  { transform: translateX(-10px); }
+  20%  { transform: translateX(10px); }
+  30%  { transform: translateX(-10px); }
+  40%  { transform: translateX(10px); }
+  50%  { transform: translateX(-6px); }
+  60%  { transform: translateX(6px); }
+  70%  { transform: translateX(-3px); }
+  80%  { transform: translateX(3px); }
+}
+.animate-shake { animation: shake 0.6s ease-in-out; }
+
+/* Zoom in with bounce */
+@keyframes zoom-in-bounce {
+  0%   { transform: scale(0); opacity: 0; }
+  50%  { transform: scale(1.15); opacity: 1; }
+  70%  { transform: scale(0.92); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-zoom-bounce { animation: zoom-in-bounce 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+/* Sparkle rotate */
+@keyframes sparkle-rotate {
+  0%   { transform: rotate(0deg) scale(1); filter: brightness(1); }
+  25%  { transform: rotate(90deg) scale(1.2); filter: brightness(1.3); }
+  50%  { transform: rotate(180deg) scale(1); filter: brightness(1); }
+  75%  { transform: rotate(270deg) scale(1.2); filter: brightness(1.3); }
+  100% { transform: rotate(360deg) scale(1); filter: brightness(1); }
+}
+.animate-sparkle-rotate { animation: sparkle-rotate 3s linear infinite; }
+
+/* Trampoline bounce */
+@keyframes trampoline {
+  0%   { transform: translateY(0) scaleY(1) scaleX(1); }
+  20%  { transform: translateY(-30px) scaleY(1.1) scaleX(0.95); }
+  40%  { transform: translateY(0) scaleY(0.85) scaleX(1.1); }
+  55%  { transform: translateY(-15px) scaleY(1.05) scaleX(0.98); }
+  70%  { transform: translateY(0) scaleY(0.95) scaleX(1.03); }
+  85%  { transform: translateY(-5px) scaleY(1.02) scaleX(0.99); }
+  100% { transform: translateY(0) scaleY(1) scaleX(1); }
+}
+.animate-trampoline { animation: trampoline 0.8s ease-out; }
+
+/* Confetti burst particles */
+@keyframes confetti-fall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Staggered children entrance */
+.stagger-children > *:nth-child(1) { animation-delay: 0s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.16s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.24s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.32s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.40s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.48s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.56s; }
+
+/* Slide in from sides */
+@keyframes slide-in-left {
+  from { transform: translateX(-40px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+.animate-slide-left  { animation: slide-in-left  0.4s ease-out forwards; }
+.animate-slide-right { animation: slide-in-right 0.4s ease-out forwards; }
+
+/* Breathing glow for active elements */
+@keyframes glow-breathe {
+  0%, 100% { box-shadow: 0 0 5px 0 rgba(199,125,255,0.3); }
+  50%      { box-shadow: 0 0 20px 5px rgba(199,125,255,0.6); }
+}
+.animate-glow { animation: glow-breathe 2s ease-in-out infinite; }
+
+/* Squish on click feedback */
+@keyframes squish {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(0.88) rotate(-2deg); }
+  100% { transform: scale(1); }
+}
+.animate-squish { animation: squish 0.2s ease-out; }
+
+/* Typewriter cursor blink */
+@keyframes blink-cursor {
+  0%, 100% { border-right-color: transparent; }
+  50%      { border-right-color: currentColor; }
+}
+.animate-typewriter {
+  border-right: 3px solid;
+  animation: blink-cursor 0.8s step-end infinite;
+}
+
+/* Score counter roll-up */
+@keyframes count-up {
+  0%   { transform: translateY(100%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.animate-count-up { animation: count-up 0.4s ease-out forwards; }
+
+/* Rainbow text shimmer */
+@keyframes rainbow-text {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.text-rainbow {
+  background: linear-gradient(90deg, #FF6B6B, #FFD93D, #6BCB77, #4D96FF, #C77DFF, #FF85A1);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: rainbow-text 3s ease infinite;
+}
+
+/* ============================================
+   🎡 CUSTOM GAMIFIED BACKGROUND ANIMATIONS
+   ============================================ */
+
+/* ☁️ Cloud drift animation */
+@keyframes cloud-drift {
+  0% { transform: translateX(-150px) translateY(0); }
+  50% { transform: translateX(50vw) translateY(-15px); }
+  100% { transform: translateX(100vw) translateY(0); }
+}
+.animate-cloud-drift {
+  animation: cloud-drift 50s linear infinite;
+}
+
+/* ⭐ Star twinkle animation */
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+}
+.animate-star-twinkle {
+  animation: star-twinkle 4s ease-in-out infinite;
+}
+
+/* 🫧 Bubble rise animation with sway */
+@keyframes bubble-rise {
+  0% { transform: translateY(110vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(-15vh) translateX(var(--sway-x, 25px)); opacity: 0; }
+}
+
+/* 💥 Bubble pop visual animation */
+@keyframes bubble-pop {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.4); opacity: 0.4; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.animate-bubble-pop {
+  animation: bubble-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ----------------------------------------------
+   👑 PREMIUM GAMIFIED ANIMATIONS
+   ---------------------------------------------- */
+
+/* Flashing warning strip for Boss Entrance */
+@keyframes warning-slide {
+  from { background-position: 0 0; }
+  to { background-position: 40px 0; }
+}
+.animate-warning-stripes {
+  background-image: linear-gradient(
+    45deg,
+    #f59e0b 25%,
+    #1e1b4b 25%,
+    #1e1b4b 50%,
+    #f59e0b 50%,
+    #f59e0b 75%,
+    #1e1b4b 75%,
+    #1e1b4b
+  );
+  background-size: 40px 40px;
+  animation: warning-slide 1s linear infinite;
+}
+
+/* Concentric Mic Pulse Ring */
+@keyframes concentric-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4), 0 0 0 0 rgba(236, 72, 153, 0.3);
+  }
+  40% {
+    box-shadow: 0 0 0 12px rgba(139, 92, 246, 0.2), 0 0 0 24px rgba(236, 72, 153, 0.15);
+  }
+  80% {
+    box-shadow: 0 0 0 24px rgba(139, 92, 246, 0), 0 0 0 48px rgba(236, 72, 153, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0), 0 0 0 0 rgba(236, 72, 153, 0);
+  }
+}
+.animate-ring-pulse {
+  animation: concentric-pulse 2s cubic-bezier(0.25, 0, 0, 1) infinite;
+}
+
+/* Floating Damage Text */
+@keyframes float-damage {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(-20px) scale(1.2);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-50px) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-70px) scale(0.8);
+    opacity: 0;
+  }
+}
+.animate-float-damage {
+  animation: float-damage 1.2s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+/* Boss Hurt Flash and rapid shake */
+@keyframes boss-hurt {
+  0%, 100% { transform: translateX(0); filter: brightness(1) sepia(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); filter: brightness(1.8) sepia(1) hue-rotate(-50deg); }
+  20%, 40%, 60%, 80% { transform: translateX(8px); }
+}
+.animate-boss-hurt {
+  animation: boss-hurt 0.6s ease-in-out;
+}
+
+/* Floating Audio particle rise */
+@keyframes voice-particle-drift {
+  0% {
+    transform: translateY(15px) translateX(0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-80px) translateX(var(--drift-x, 15px)) scale(1.1);
+    opacity: 0;
+  }
+}
+.voice-particle {
+  animation: voice-particle-drift 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+/* Pathway Active Node Glowing Ring Pulse */
+@keyframes path-node-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0px rgba(251, 217, 61, 0.5), 0 0 15px rgba(251, 217, 61, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 107, 107, 0), 0 0 25px rgba(255, 107, 107, 0.6);
+  }
+}
+.animate-active-node {
+  animation: path-node-glow 2s ease-in-out infinite;
+}
+
+/* ----------------------------------------------
+   🌌 ADVANCED GAMIFIED BACKGROUND KEYFRAMES
+   ---------------------------------------------- */
+
+/* Aurora shifting ambient background */
+@keyframes aurora-shift {
+  0%, 100% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(25deg) brightness(1.12); }
+}
+.animate-aurora {
+  animation: aurora-shift 15s ease-in-out infinite;
+}
+
+/* Drifting Hot-Air Balloon */
+@keyframes drift-balloon {
+  0% {
+    transform: translateY(110vh) translateX(0) rotate(-4deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(50vh) translateX(45px) rotate(4deg);
+  }
+  95% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-15vh) translateX(-20px) rotate(-4deg);
+    opacity: 0;
+  }
+}
+.animate-drift-balloon {
+  animation: drift-balloon 22s ease-in-out infinite;
+}
+
+/* Shooting Star */
+@keyframes shooting-star {
+  0% {
+    transform: translate(0, 0) rotate(-35deg) scale(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+    transform: translate(-80px, 56px) rotate(-35deg) scale(1.3);
+  }
+  100% {
+    transform: translate(-700px, 490px) rotate(-35deg) scale(0.1);
+    opacity: 0;
+  }
+}
+.animate-shooting-star {
+  animation: shooting-star 1.6s cubic-bezier(0.1, 0.8, 0.25, 1) forwards;
+}
+
+/* Leaf fall fall animation */
+@keyframes leaf-fall {
+  0% { transform: translateY(-15vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.75; }
+  90% { opacity: 0.75; }
+  100% { transform: translateY(110vh) translateX(var(--sway-x, 40px)) rotate(360deg); opacity: 0; }
+}
+.animate-leaf-fall {
+  animation: leaf-fall 13s linear infinite;
+}
+
+/* Snow float animation */
+@keyframes snow-float {
+  0% { transform: translateY(-15vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.85; }
+  90% { opacity: 0.85; }
+  100% { transform: translateY(110vh) translateX(var(--sway-x, -35px)) rotate(180deg); opacity: 0; }
+}
+.animate-snow-float {
+  animation: snow-float 9.5s linear infinite;
+}
+
+/* Ember rise animation */
+@keyframes ember-rise {
+  0% { transform: translateY(110vh) translateX(0) scale(0.6); opacity: 0; }
+  10% { opacity: 0.85; }
+  90% { opacity: 0.85; }
+  100% { transform: translateY(-15vh) translateX(var(--sway-x, 25px)) scale(1.15); opacity: 0; }
+}
+.animate-ember-rise {
+  animation: ember-rise 7.5s linear infinite;
+}
+
+/* Coin drift up animation */
+@keyframes coin-drift-up {
+  0% { transform: translateY(110vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-15vh) translateX(var(--sway-x, 30px)) rotate(360deg); opacity: 0; }
+}
+.animate-coin-drift {
+  animation: coin-drift-up 11s linear infinite;
+}
+
+/* 🎇 Background Click Ripples */
+@keyframes click-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+    opacity: 0.95;
+    box-shadow: 0 0 0 0px rgba(253, 224, 71, 0.6), 0 0 10px rgba(253, 224, 71, 0.4);
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2) rotate(140deg);
+    opacity: 0;
+    box-shadow: 0 0 0 20px rgba(253, 224, 71, 0), 0 0 40px rgba(253, 224, 71, 0);
+  }
+}
+.animate-click-ripple {
+  animation: click-ripple 0.65s cubic-bezier(0.1, 0.8, 0.25, 1) forwards;
+}
+
+/* 🪁 Flying Golden Snitch (Rare Game Easter Egg) */
+@keyframes fly-snitch {
+  0% {
+    transform: translate(-20vw, 75vh) scale(0.5) rotate(15deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(50vw, 25vh) scale(1.4) rotate(-20deg);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(120vw, 55vh) scale(0.5) rotate(15deg);
+    opacity: 0;
+  }
+}
+.animate-fly-snitch {
+  animation: fly-snitch 6.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* 🌀 Liquid Ambient Blobs Floating Animations */
+@keyframes float-blob-1 {
+  0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  33% { transform: translate(40px, -60px) scale(1.15) rotate(30deg); }
+  66% { transform: translate(-30px, 30px) scale(0.85) rotate(-30deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+}
+@keyframes float-blob-2 {
+  0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  50% { transform: translate(-50px, 50px) scale(1.2) rotate(45deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+}
+@keyframes float-blob-3 {
+  0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  40% { transform: translate(60px, 40px) scale(0.9) rotate(-45deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+}
+
+/* 🎇 Cursor Magic Sparkles Trail */
+@keyframes trail-sparkle {
+  0% {
+    transform: translate(-50%, -50%) scale(1.2) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.2) translateY(35px);
+    opacity: 0;
+  }
+}
+.animate-trail-sparkle {
+  animation: trail-sparkle 0.8s ease-out forwards;
+}
+
+/* 🪂 Parachute item drop animation */
+@keyframes parachute-fall {
+  0% {
+    transform: translateY(-120px) translateX(0) rotate(-4deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(48vh) translateX(40px) rotate(4deg);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(112vh) translateX(-20px) rotate(-4deg);
+    opacity: 0;
+  }
+}
+.animate-parachute-fall {
+  animation: parachute-fall 18s linear forwards;
+}
+
+/* 🦉 Mascot Speech talk wobble bounce */
+@keyframes mascot-talk {
+  0%, 100% { transform: scale(1) translateY(0); }
+  25% { transform: scale(1.15) translateY(-14px) rotate(10deg); }
+  50% { transform: scale(0.9) translateY(0) rotate(-8deg); }
+  75% { transform: scale(1.08) translateY(-6px) rotate(4deg); }
+}
+.animate-mascot-talk {
+  animation: mascot-talk 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* 🌀 Continuous Shifting Hue of Lava Blobs */
+@keyframes hue-rotate-anim {
+  0% { filter: hue-rotate(0deg) blur(100px); }
+  100% { filter: hue-rotate(360deg) blur(100px); }
+}
+.animate-hue-shift {
+  animation: hue-rotate-anim 22s linear infinite;
+}
+
+/* ============================================
+   🌌 SPECTACULAR NEW BACKGROUND ANIMATIONS
+   ============================================ */
+
+/* 🌈 Aurora Wave — sweeping colorful top glow */
+@keyframes aurora-wave {
+  0% {
+    transform: scaleX(1) scaleY(1) translateX(0%);
+    opacity: 0.4;
+    filter: hue-rotate(0deg);
+  }
+  33% {
+    transform: scaleX(1.15) scaleY(1.2) translateX(-5%);
+    filter: hue-rotate(30deg);
+  }
+  66% {
+    transform: scaleX(0.9) scaleY(1.4) translateX(5%);
+    filter: hue-rotate(-20deg);
+  }
+  100% {
+    transform: scaleX(1.05) scaleY(1.1) translateX(2%);
+    opacity: 0.6;
+    filter: hue-rotate(15deg);
+  }
+}
+
+/* 🔥 Firefly drift — tiny glowing dots moving organically */
+@keyframes firefly-drift {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.2; }
+  15%  { opacity: 0.9; }
+  50%  { transform: translate(var(--drift-x, 80px), var(--drift-y, -60px)) scale(1.4); opacity: 0.7; }
+  85%  { opacity: 0.9; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+}
+
+/* 💎 Neon orb pulse — breathing glow spheres */
+@keyframes orb-pulse {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.6;
+    filter: blur(15px) brightness(1);
+  }
+  25% {
+    transform: scale(1.3) translate(15px, -10px);
+    opacity: 0.9;
+    filter: blur(10px) brightness(1.4);
+  }
+  50% {
+    transform: scale(0.8) translate(-10px, 20px);
+    opacity: 0.4;
+    filter: blur(20px) brightness(0.8);
+  }
+  75% {
+    transform: scale(1.15) translate(5px, -15px);
+    opacity: 0.8;
+    filter: blur(12px) brightness(1.2);
+  }
+}
+
+/* ⚡ Lightning bolt flash */
+@keyframes lightning-flash {
+  0%   { opacity: 0; transform: scaleY(0) skewX(-5deg); }
+  8%   { opacity: 1; transform: scaleY(1.1) skewX(-5deg); }
+  20%  { opacity: 0.6; transform: scaleY(0.95) skewX(3deg); }
+  35%  { opacity: 1; transform: scaleY(1.05) skewX(-2deg); }
+  55%  { opacity: 0.3; }
+  70%  { opacity: 0.7; }
+  100% { opacity: 0; transform: scaleY(0.8) skewX(0deg); }
+}
+
+/* 🌊 Blob 4 float path */
+@keyframes float-blob-4 {
+  0%   { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  25%  { transform: translate(-30px, 40px) scale(1.1) rotate(15deg); }
+  50%  { transform: translate(50px, -30px) scale(0.9) rotate(-10deg); }
+  75%  { transform: translate(-20px, -50px) scale(1.05) rotate(20deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+}
+
+/* 🌊 Blob 5 float path */
+@keyframes float-blob-5 {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  33%  { transform: translate(35px, 25px) scale(1.2); }
+  66%  { transform: translate(-25px, -35px) scale(0.85); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+/* 🕸️ Electric plasma grid pulse */
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.03; transform: scale(1); }
+  50%       { opacity: 0.07; transform: scale(1.02); }
+}
+
+/* 🔄 Slow clockwise spin for conic glow */
+@keyframes spin-slow-cw {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* 🌠 Meteor streak — horizontal fast dash */
+@keyframes meteor-streak {
+  0%   { transform: translateX(-100px) translateY(0) rotate(-15deg); opacity: 0; }
+  5%   { opacity: 1; }
+  80%  { opacity: 0.8; }
+  100% { transform: translateX(120vw) translateY(60px) rotate(-15deg); opacity: 0; }
+}
+.animate-meteor { animation: meteor-streak 3.5s cubic-bezier(0.25, 0, 0.25, 1) forwards; }
+
+/* 🌈 Chromatic color sweep for neon rings */
+@keyframes chroma-sweep {
+  0%   { filter: hue-rotate(0deg) brightness(1.2); }
+  50%  { filter: hue-rotate(180deg) brightness(1.5); }
+  100% { filter: hue-rotate(360deg) brightness(1.2); }
+}
+.animate-chroma { animation: chroma-sweep 8s linear infinite; }
+
+/* 🎆 Radial burst sparkle rings */
+@keyframes radial-burst {
+  0%   { transform: scale(0); opacity: 0.8; box-shadow: 0 0 0 0 currentColor; }
+  50%  { opacity: 0.5; }
+  100% { transform: scale(3); opacity: 0; box-shadow: 0 0 40px 20px transparent; }
+}
+.animate-radial-burst { animation: radial-burst 2s ease-out infinite; }
+
+/* 🌟 Neon Twinkling Star Color Cycle */
+@keyframes star-color-change {
+  0%, 100% { color: #fde047; filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.9)); } /* Yellow Gold */
+  33% { color: #22d3ee; filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.9)); }  /* Aqua Cyan */
+  66% { color: #f472b6; filter: drop-shadow(0 0 6px rgba(244, 114, 182, 0.9)); }  /* Hot Pink */
+}
+.animate-star-sparkle-color {
+  animation: star-twinkle 3.5s ease-in-out infinite, star-color-change 6.5s linear infinite;
+}
+
+/* 🎇 Cursor Click Star-Splash Sparkles */
+@keyframes fly-click-sparkle {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(220deg);
+    opacity: 0;
+  }
+}
+.animate-click-sparkle {
+  animation: fly-click-sparkle 0.75s cubic-bezier(0.1, 0.8, 0.25, 1) forwards;
+}
+
+
+
