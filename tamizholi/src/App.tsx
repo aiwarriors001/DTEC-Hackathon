@@ -33,8 +33,10 @@ import { HeroScene } from "./components/HeroScene";
 import { AIPronunciationEvaluator } from "./components/AIPronunciationEvaluator";
 import { SangamLiterature } from "./components/SangamLiterature";
 import { SangamTimeline } from "./components/SangamTimeline";
+import { AIPechSothanai } from "./components/AIPechSothanai";
 
 export default function App() {
+  const [currentPage, setCurrentPage] = useState<"home" | "ai-speech">("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [userEmail, setUserEmail] = useState("");
@@ -155,6 +157,11 @@ export default function App() {
       }, 4000);
     }
   };
+
+  // If on AI speech page, render it full-screen
+  if (currentPage === "ai-speech") {
+    return <AIPechSothanai onBack={() => setCurrentPage("home")} />;
+  }
 
   return (
     <div className="min-h-screen bg-[#FFFDF8] text-[#1A1A1A] font-sans antialiased relative selection:bg-amber-100 selection:text-amber-900">
@@ -315,17 +322,15 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
             >
-              <a
-                href="/ai-checker"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#1A1A1A] via-stone-800 to-[#1A1A1A] text-brand-gold font-black text-sm shadow-2xl shadow-stone-900/30 hover:shadow-stone-900/50 transition-all duration-300 overflow-hidden no-underline active:scale-95"
+              <button
+                onClick={() => setCurrentPage("ai-speech")}
+                className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#1A1A1A] via-stone-800 to-[#1A1A1A] text-brand-gold font-black text-sm shadow-2xl shadow-stone-900/30 hover:shadow-stone-900/50 transition-all duration-300 overflow-hidden active:scale-95 cursor-pointer border-0"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-400/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                 <Sparkles className="w-5 h-5 text-amber-400 relative z-10" />
-                <span className="relative z-10">AI தமிழ் பேச்சு சோதனை</span>
+                <span className="relative z-10">யாழ் AI — தமிழ் பேச்சு சோதனை</span>
                 <ChevronRight className="w-4 h-4 text-amber-400/60 group-hover:text-amber-400 group-hover:translate-x-1 transition-all relative z-10" />
-              </a>
+              </button>
             </motion.div>
           </motion.div>
         </div>
